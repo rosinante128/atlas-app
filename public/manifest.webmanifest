@@ -1,0 +1,19 @@
+{
+  "name": "Notekon — Yazarın Evren Atlası",
+  "short_name": "Notekon",
+  "description": "Kitabının evrenini düzenle: karakterler, mekanlar, olaylar, sistemler ve bölümler.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1a1a1f",
+  "theme_color": "#81007F",
+  "orientation": "any",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

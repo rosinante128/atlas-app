@@ -39,3 +39,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# editor
+.idea/
+
+# mobile (Capacitor)
+android/
+
+# local capacitor config (personal IP)
+capacitor.config.ts

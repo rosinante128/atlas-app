@@ -1,26 +1,1262 @@
 @import "tailwindcss";
+@plugin "tailwindcss-animate";
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Light — warm near-white base, #81007F primary */
+  --background: oklch(0.98 0.004 325);
+  --foreground: oklch(0.14 0.02 325);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.14 0.02 325);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.14 0.02 325);
+
+  --primary: oklch(0.38 0.20 325);          /* #81007F */
+  --primary-foreground: oklch(0.98 0.005 325);
+
+  --secondary: oklch(0.95 0.015 325);
+  --secondary-foreground: oklch(0.22 0.02 325);
+
+  --muted: oklch(0.95 0.008 325);
+  --muted-foreground: oklch(0.5 0.018 325);
+
+  --accent: oklch(0.92 0.03 325);
+  --accent-foreground: oklch(0.22 0.02 325);
+
+  --destructive: oklch(0.6 0.22 27);
+  --destructive-foreground: oklch(0.98 0 0);
+
+  --success: oklch(0.62 0.15 152);
+  --warning: oklch(0.75 0.16 75);
+
+  --border: oklch(0.88 0.016 325);
+  --input: oklch(0.91 0.012 325);
+  --ring: oklch(0.5 0.18 325);
+
+  --radius: 0.75rem;
+
+  --c-character: oklch(0.65 0.18 30);
+  --c-location:  oklch(0.62 0.16 155);
+  --c-chapter:   oklch(0.38 0.20 325);      /* matches primary */
+  --c-event:     oklch(0.65 0.17 230);
+  --c-system:    oklch(0.62 0.18 280);
+  --c-note:      oklch(0.7 0.12 90);
+
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains);
+  --font-serif: var(--font-fraunces);
+
+  /* Body copy in markdown editor + preview — between UI fg and muted */
+  --editor-ink: oklch(0.36 0.015 325);
+
+  --canvas-bg: oklch(0.97 0.006 325);
+}
+
+.dark {
+  /* Dark — neutral near-black surfaces (no purple tint on empty areas); brand stays on --primary */
+  --background: oklch(0.045 0 0);
+  --foreground: oklch(0.95 0.004 325);
+
+  --card: oklch(0.045 0 0);
+  --card-foreground: oklch(0.95 0.004 325);
+
+  --popover: oklch(0.08 0 0);
+  --popover-foreground: oklch(0.95 0.004 325);
+
+  --primary: oklch(0.68 0.22 325);          /* lighter #81007F for dark bg */
+  --primary-foreground: oklch(0.06 0 0);
+
+  --secondary: oklch(0.14 0 0);
+  --secondary-foreground: oklch(0.92 0.004 325);
+
+  --muted: oklch(0.12 0 0);
+  --muted-foreground: oklch(0.62 0.006 325);
+
+  --accent: oklch(0.16 0 0);
+  --accent-foreground: oklch(0.95 0.004 325);
+
+  --destructive: oklch(0.65 0.22 27);
+  --destructive-foreground: oklch(0.98 0 0);
+
+  --success: oklch(0.70 0.15 152);
+  --warning: oklch(0.78 0.16 75);
+
+  --border: oklch(0.22 0 0);
+  --input: oklch(0.12 0 0);
+  --ring: oklch(0.60 0.20 325);
+
+  --c-character: oklch(0.74 0.16 30);
+  --c-location:  oklch(0.72 0.16 155);
+  --c-chapter:   oklch(0.68 0.22 325);
+  --c-event:     oklch(0.75 0.16 230);
+  --c-system:    oklch(0.70 0.18 280);
+  --c-note:      oklch(0.78 0.13 90);
+
+  /* Dark: readable but not harsh; nudge lighter than “too dim” */
+  --editor-ink: oklch(0.80 0.006 325);
+
+  --canvas-bg: oklch(0.045 0 0);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-character: var(--c-character);
+  --color-location: var(--c-location);
+  --color-chapter: var(--c-chapter);
+  --color-event: var(--c-event);
+  --color-system: var(--c-system);
+  --color-note: var(--c-note);
+  --color-editor-ink: var(--editor-ink);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-serif: var(--font-serif);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html, body {
+    height: 100%;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: color-mix(in oklch, var(--primary) 35%, transparent);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Custom scrollbar */
+@layer utilities {
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: color-mix(in oklch, var(--muted-foreground) 30%, transparent);
+    border-radius: 999px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in oklch, var(--muted-foreground) 50%, transparent);
+  }
+
+  /**
+   * Editor text: reset body antialiased / optimizeLegibility (less raster thrash).
+   * Avoid translateZ / isolate / backface hacks — on Chromium + dark text they often
+   * make glyphs look brighter while the scroll layer is moving.
+   */
+  .editor-stack-stable {
+    -webkit-font-smoothing: auto;
+    -moz-osx-font-smoothing: auto;
+    text-rendering: auto;
+  }
+
+  /* Boş editör: silik imleç + küçük yazma ipucu */
+  .editor-writing-prompt {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    pointer-events: none;
+    user-select: none;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    opacity: 0.38;
+  }
+
+  .editor-writing-prompt--focused {
+    gap: 0;
+    opacity: 0.38;
+  }
+
+  .editor-writing-caret {
+    display: inline-block;
+    width: 1px;
+    height: 0.9em;
+    flex-shrink: 0;
+    background: color-mix(in oklch, var(--muted-foreground) 70%, transparent);
+    border-radius: 1px;
+    animation: editor-caret-blink 1.4s step-end infinite;
+  }
+
+  .editor-writing-hint {
+    color: var(--muted-foreground);
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    text-decoration: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    -webkit-text-decoration: none !important;
+  }
+
+  .cm-idle-overlay {
+    display: flex;
+    z-index: 2;
+    text-decoration: none !important;
+  }
+
+  .cm-idle-overlay * {
+    text-decoration: none !important;
+    border-bottom: none !important;
+  }
+
+  @keyframes editor-caret-blink {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 0.12; }
+  }
+
+  /* Yazarken görünen gerçek imleç (overlay üstünde) */
+  .editor-live-caret {
+    position: absolute;
+    width: 2px;
+    height: 1.05em;
+    margin-top: 0.05em;
+    background: color-mix(in oklch, var(--primary) 78%, var(--foreground));
+    border-radius: 1px;
+    pointer-events: none;
+    z-index: 6;
+    animation: editor-live-caret-blink 1.05s step-end infinite;
+  }
+
+  @keyframes editor-live-caret-blink {
+    0%, 100% { opacity: 0.92; }
+    50% { opacity: 0.25; }
+  }
+
+  /* Gerçek (native) imleç — sahte overlay imleci yok, biçimlendirmede kaymaz */
+  .editor-stack-stable textarea {
+    caret-color: color-mix(in oklch, var(--primary) 78%, var(--foreground));
+  }
+
+  /* Textarea metni kart rengi — şeffaf değil; mobilde * sızmasını keser */
+  .editor-textarea-ghost {
+    color: var(--card);
+    -webkit-text-fill-color: var(--card);
+  }
+
+  @media (pointer: coarse) {
+    .editor-textarea-ghost {
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Sahte seçim katmanı mobilde kayar — native seçim kullan */
+    .editor-selection-layer {
+      display: none !important;
+    }
+
+    .editor-stack-stable textarea::selection {
+      background: color-mix(in oklch, var(--primary) 42%, transparent);
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+
+  .editor-md-colored {
+    font-style: inherit;
+    font-weight: inherit;
+  }
+
+  .editor-md-underline {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* Yazma araç çubuğu — klavye üstü (Obsidian mobil toolbar gibi) */
+  .editor-format-bar,
+  .selection-format-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    z-index: 95;
+    pointer-events: auto;
+    padding: 0.35rem 0.5rem calc(0.35rem + env(safe-area-inset-bottom, 0px));
+    background: color-mix(in oklch, var(--background) 94%, transparent);
+    border-top: 1px solid color-mix(in oklch, var(--border) 65%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    animation: editor-format-bar-in 0.16s ease-out;
+  }
+
+  .editor-format-bar--selection,
+  .selection-format-bar.editor-format-bar--selection {
+    border-top-color: color-mix(in oklch, var(--primary) 28%, var(--border));
+    background: color-mix(in oklch, var(--background) 92%, var(--primary) 4%);
+  }
+
+  @keyframes editor-format-bar-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .editor-format-bar-inner,
+  .selection-format-bar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.35rem;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0 0.15rem;
+    overflow-x: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .editor-format-bar-inner::-webkit-scrollbar,
+  .selection-format-bar-inner::-webkit-scrollbar {
+    display: none;
+  }
+
+  .editor-format-divider,
+  .selection-format-divider {
+    width: 1px;
+    height: 1.35rem;
+    margin: 0 0.1rem;
+    background: color-mix(in oklch, var(--border) 80%, transparent);
+    flex-shrink: 0;
+  }
+
+  /* Görünür sözdizimi (düzenlerken) */
+  .editor-md-syntax {
+    color: color-mix(in oklch, var(--muted-foreground) 75%, transparent);
+    opacity: 0.55;
+    font-family: ui-monospace, monospace;
+    font-size: 0.85em;
+  }
+
+  /*
+   * Obsidian / HyperMD gizleme — display:none KULLANMA (imleç bozulur).
+   * @see obsidian-codemirror-options + codemirror-live-markdown theme
+   */
+  .editor-md-syntax-hidden {
+    font-family: ui-monospace, monospace;
+    font-size: 1px !important;
+    letter-spacing: -1ch;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    opacity: 0;
+    vertical-align: baseline;
+  }
+
+  /**
+   * Editör overlay: sözdizimini gizler ama textarea ile AYNI genişlikte tutar.
+   * [c:red] vb. — 1px küçültme kullanılmaz, yoksa imleç aşağı kayar.
+   */
+  .editor-md-syntax-layout {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    font-size: inherit !important;
+    line-height: inherit !important;
+    letter-spacing: inherit !important;
+    font-family: inherit !important;
+    font-weight: inherit !important;
+    opacity: 1;
+    vertical-align: baseline;
+  }
+
+  .editor-md-heading {
+    font-weight: 650;
+  }
+
+  .editor-md-heading--h1 {
+    font-size: 1.45em;
+    line-height: 1.35;
+  }
+
+  .editor-md-heading--h2 {
+    font-size: 1.28em;
+    line-height: 1.4;
+  }
+
+  .editor-md-heading--h3 {
+    font-size: 1.14em;
+  }
+
+  .editor-md-heading--h4 {
+    font-size: 1.06em;
+  }
+
+  .editor-md-heading--h5,
+  .editor-md-heading--h6 {
+    font-size: 1em;
+    color: color-mix(in oklch, var(--foreground) 88%, var(--muted-foreground));
+  }
+
+  .editor-md-link {
+    color: color-mix(in oklch, var(--primary) 88%, var(--foreground));
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklch, var(--primary) 35%, transparent);
+    text-underline-offset: 0.12em;
+  }
+
+  .editor-md-link-url {
+    color: color-mix(in oklch, var(--muted-foreground) 80%, transparent);
+    font-size: 0.88em;
+    font-family: var(--font-mono);
+  }
+
+  .editor-md-task {
+    display: inline-block;
+    width: 1.1em;
+    text-align: center;
+    color: color-mix(in oklch, var(--muted-foreground) 75%, var(--foreground));
+    user-select: none;
+  }
+
+  .editor-md-task--checked {
+    color: color-mix(in oklch, var(--primary) 70%, var(--foreground));
+  }
+
+  .editor-md-task-done {
+    text-decoration: line-through;
+    opacity: 0.72;
+  }
+
+  .editor-md-quote {
+    color: color-mix(in oklch, var(--muted-foreground) 88%, var(--foreground));
+    font-style: italic;
+  }
+
+  .editor-md-bold {
+    font-weight: 650;
+  }
+
+  .editor-md-italic {
+    font-style: italic;
+  }
+
+  .editor-md-strike {
+    text-decoration: line-through;
+    text-decoration-color: color-mix(in oklch, var(--muted-foreground) 55%, transparent);
+    text-decoration-thickness: 1px;
+  }
+
+  .editor-md-code {
+    font-family: var(--font-mono);
+    font-size: 0.92em;
+    background: color-mix(in oklch, var(--muted) 88%, transparent);
+    border-radius: 0.2rem;
+  }
+
+  /* Obsidian tarzı pembe/kırmızı vurgu — sarı warning değil */
+  .editor-md-highlight {
+    background: color-mix(in oklch, oklch(0.62 0.17 350) 38%, transparent);
+    border-radius: 0.12rem;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    padding: 0.02em 0.06em;
+  }
+
+  .dark .editor-md-highlight {
+    background: color-mix(in oklch, oklch(0.52 0.14 350) 48%, transparent);
+  }
+
+  .prose-atlas mark,
+  .prose-atlas .editor-md-highlight {
+    background: color-mix(in oklch, oklch(0.62 0.17 350) 42%, transparent);
+    color: inherit;
+    border-radius: 0.15rem;
+    padding: 0.05em 0.1em;
+  }
+
+  .dark .prose-atlas mark,
+  .dark .prose-atlas .editor-md-highlight {
+    background: color-mix(in oklch, oklch(0.52 0.14 350) 50%, transparent);
+  }
+
+  .prose-atlas strong,
+  .prose-atlas .editor-md-bold {
+    font-weight: 650;
+  }
+
+  .prose-atlas del,
+  .prose-atlas .editor-md-strike {
+    text-decoration: line-through;
+    opacity: 0.9;
+  }
+
+  /* CodeMirror 6 Live Preview — Obsidian tarzı yazma deneyimi */
+  .cm-editor-atlas .cm-content {
+    color: var(--foreground);
+    -webkit-user-select: text;
+    user-select: text;
+    text-decoration: none !important;
+    border: none !important;
+  }
+
+  .cm-editor-atlas .cm-line {
+    text-decoration: none !important;
+    border: none !important;
+    border-bottom: none !important;
+    background-image: none !important;
+  }
+
+  .cm-editor-atlas .cm-cursor,
+  .cm-editor-atlas .cm-cursor-primary,
+  .cm-editor-atlas .cm-cursor-secondary {
+    display: none !important;
+  }
+
+  .cm-editor-atlas:not(.cm-editor-atlas--empty) .cm-cursor,
+  .cm-editor-atlas:not(.cm-editor-atlas--empty) .cm-cursor-primary,
+  .cm-editor-atlas:not(.cm-editor-atlas--empty) .cm-cursor-secondary {
+    display: inline !important;
+    border-left: 2px solid color-mix(in oklch, var(--primary) 78%, var(--foreground)) !important;
+  }
+
+  .cm-editor-atlas .cm-content ::selection {
+    background: color-mix(in oklch, var(--muted-foreground) 55%, var(--primary) 8%);
+    color: inherit;
+  }
+
+  .cm-editor-atlas .cm-selectionBackground {
+    background: color-mix(in oklch, var(--muted-foreground) 55%, var(--primary) 8%) !important;
+  }
+
+  .cm-editor-atlas .cm-editor.cm-focused .cm-selectionBackground {
+    background: color-mix(in oklch, var(--muted-foreground) 62%, var(--primary) 10%) !important;
+  }
+
+  /* Boş: yazana kadar ipucu kalır — odak yokken CM gizli, odak varken canlı imleç */
+  .cm-editor-atlas--empty:not(.cm-editor-atlas--empty-focused) .cm-editor-host {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0;
+    overflow: hidden;
+  }
+
+  .cm-editor-atlas--empty:not(.cm-editor-atlas--empty-focused) .cm-idle-overlay {
+    background: var(--card);
+  }
+
+  .cm-editor-atlas--empty-focused .cm-idle-overlay {
+    background: transparent;
+  }
+
+  .cm-editor-atlas--empty-focused .cm-editor-host {
+    position: relative;
+    z-index: 1;
+    opacity: 1;
+  }
+
+  .cm-editor-atlas--empty-focused .cm-content,
+  .cm-editor-atlas--empty-focused .cm-line {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+  }
+
+  .cm-editor-atlas--empty .cm-line,
+  .cm-editor-atlas--empty .cm-content,
+  .cm-editor-atlas--empty .cm-editor {
+    border: none !important;
+    text-decoration: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    background-image: none !important;
+  }
+
+  /*
+   * Gizli sözdizimi — HyperMD/Obsidian: max-width animasyonu metni kaydırır.
+   * display:none kullanma (imleç bozulur).
+   */
+  .cm-editor-atlas .cm-formatting-inline {
+    display: inline !important;
+    max-width: unset !important;
+    width: auto !important;
+    font-size: 1px !important;
+    line-height: inherit !important;
+    letter-spacing: -1ch !important;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    opacity: 0 !important;
+    overflow: hidden !important;
+    vertical-align: baseline !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    transition: none !important;
+    pointer-events: none !important;
+    white-space: nowrap !important;
+  }
+
+  .cm-editor-atlas .cm-formatting-inline-visible {
+    font-size: 0.85em !important;
+    letter-spacing: normal !important;
+    color: color-mix(in oklch, var(--muted-foreground) 72%, transparent) !important;
+    -webkit-text-fill-color: unset !important;
+    opacity: 0.55 !important;
+    margin: 0 1px !important;
+    pointer-events: auto !important;
+  }
+
+  .cm-editor-atlas .cm-formatting-block {
+    font-size: 0.01em !important;
+    opacity: 0 !important;
+    transition: none !important;
+    overflow: hidden !important;
+  }
+
+  .cm-editor-atlas .cm-formatting-block-visible {
+    font-size: 1em !important;
+    opacity: 0.55 !important;
+  }
+
+  .cm-editor-atlas .cm-strong {
+    font-weight: 650;
+  }
+
+  .cm-editor-atlas .cm-highlight {
+    background: color-mix(in oklch, oklch(0.62 0.17 350) 38%, transparent);
+    border-radius: 0.12rem;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    padding: 0.02em 0.06em;
+  }
+
+  .dark .cm-editor-atlas .cm-highlight {
+    background: color-mix(in oklch, oklch(0.52 0.14 350) 48%, transparent);
+  }
+
+  .cm-editor-atlas .cm-strikethrough {
+    text-decoration-color: color-mix(in oklch, var(--muted-foreground) 55%, transparent);
+  }
+
+  @media (min-width: 1024px) {
+    .editor-format-bar,
+    .selection-format-bar {
+      left: 50%;
+      right: auto;
+      transform: translateX(-50%);
+      width: auto;
+      max-width: min(42rem, calc(100vw - 2rem));
+      border: 1px solid color-mix(in oklch, var(--border) 70%, transparent);
+      border-radius: 0.85rem;
+      bottom: 1.25rem !important;
+      padding: 0.35rem 0.5rem;
+      box-shadow: 0 8px 28px color-mix(in oklch, black 18%, transparent);
+    }
+
+    @keyframes editor-format-bar-in {
+      from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+    }
+
+    .editor-format-bar--selection,
+    .selection-format-bar.editor-format-bar--selection {
+      box-shadow:
+        0 8px 28px color-mix(in oklch, black 18%, transparent),
+        0 0 0 1px color-mix(in oklch, var(--primary) 12%, transparent);
+    }
+  }
+
+  /* Overlay üstünde görünen metin seçimi — mirror ile piksel hizalı katman */
+  .editor-selection-layer {
+    position: absolute;
+    pointer-events: none;
+    z-index: 4;
+    background: color-mix(in oklch, var(--primary) 45%, transparent);
+    border-radius: 0.1rem;
+  }
+
+  .dark .editor-selection-layer {
+    background: color-mix(in oklch, var(--primary) 52%, transparent);
+  }
+
+  .editor-overlay-body {
+    min-height: 100%;
+  }
+
+  /* Yazarken imlecin bulunduğu satırı çok hafif vurgula */
+  .editor-active-line {
+    position: absolute;
+    left: -0.35rem;
+    right: -0.35rem;
+    border-radius: 0.35rem;
+    background: color-mix(in oklch, var(--muted-foreground) 4%, transparent);
+    box-shadow: inset 1px 0 0 color-mix(in oklch, var(--muted-foreground) 14%, transparent);
+    pointer-events: none;
+    transition: top 0.06s ease;
+  }
+
+  /* ── Editor appearance CSS variables (set by SettingsApplier) ── */
+  :root {
+    --editor-font-family: var(--font-serif);
+    --editor-line-height: 1.75;
+    --editor-max-width: 840px;
+    --editor-font-size: 17px;
+    --editor-para-spacing: 0.6rem;
+    --editor-text-indent: 0;
+  }
+
+  /* Editor / prose styles */
+  .prose-atlas {
+    font-family: var(--editor-font-family);
+    font-size: var(--editor-font-size);
+    line-height: var(--editor-line-height);
+    color: var(--editor-ink);
+    -webkit-font-smoothing: auto;
+    -moz-osx-font-smoothing: auto;
+    text-rendering: auto;
+  }
+  .prose-atlas p {
+    text-indent: var(--editor-text-indent);
+  }
+  .prose-atlas h1 { font-size: 1.875rem; font-weight: 600; margin: 1.5rem 0 1rem; letter-spacing: -0.01em; }
+  .prose-atlas h2 { font-size: 1.5rem; font-weight: 600; margin: 1.25rem 0 0.75rem; }
+  .prose-atlas h3 { font-size: 1.25rem; font-weight: 600; margin: 1rem 0 0.5rem; }
+  .prose-atlas p  { margin: var(--editor-para-spacing) 0; }
+  .prose-atlas blockquote {
+    border-left: 3px solid var(--primary);
+    padding-left: 1rem;
+    color: var(--muted-foreground);
+    font-style: italic;
+    margin: 1rem 0;
+  }
+  .prose-atlas code {
+    font-family: var(--font-mono);
+    background: var(--muted);
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.9em;
+  }
+  .prose-atlas a {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .prose-atlas ul, .prose-atlas ol {
+    padding-left: 1.5rem;
+    margin: 0.5rem 0;
+  }
+  .prose-atlas ul { list-style: disc; }
+  .prose-atlas ol { list-style: decimal; }
+  .prose-atlas hr {
+    border-top: 1px solid var(--border);
+    margin: 2rem 0;
+  }
+
+  /* Typewriter scroll: editor scrolls so cursor stays near vertical center */
+  body.typewriter-mode .prose-atlas-wrap {
+    padding-bottom: 50vh;
+    padding-top: 40vh;
+    scroll-behavior: smooth;
+  }
+
+  /* Subtle grid pattern for hero areas */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, color-mix(in oklch, var(--border) 70%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklch, var(--border) 70%, transparent) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .text-balance { text-wrap: balance; }
+  .text-pretty  { text-wrap: pretty; }
+
+  .ring-soft {
+    box-shadow: 0 0 0 1px color-mix(in oklch, var(--border) 80%, transparent),
+      0 1px 2px 0 oklch(0 0 0 / 0.04),
+      0 6px 24px -8px oklch(0 0 0 / 0.06);
+  }
+
+  /*
+   * Inline-note (U+2003) + inline-wiki (U+2001) overlay pills.
+   *
+   * Both marker types are a SINGLE CHARACTER in the textarea, so the span
+   * is exactly 1 em wide. The pill (::before = bg, ::after = masked icon)
+   * is centered within that 1em cell — identical geometry for note and wiki.
+   *
+   * ÖNEMLİ: mask-* SADECE ::after üzerinde olmalı; ::before düz renk zemin.
+   */
+  .note-marker,
+  .wiki-marker {
+    position: relative;
+    display: inline;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    pointer-events: auto;
+    cursor: pointer;
+    vertical-align: baseline;
+  }
+  .note-marker:focus-visible {
+    outline: 2px solid var(--warning);
+    outline-offset: 1px;
+  }
+  .wiki-marker:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+  }
+
+  /* Pill geometry — same for both note and wiki */
+  .note-marker--inline::before,
+  .note-marker--inline::after,
+  .wiki-marker--inline::before,
+  .wiki-marker--inline::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 0.9em;
+    height: 0.9em;
+    border-radius: 4px;
+    pointer-events: none;
+  }
+
+  /* Icon mask layer — ::after only */
+  .note-marker--inline::after,
+  .wiki-marker--inline::after {
+    -webkit-mask-mode: alpha;
+    mask-mode: alpha;
+    -webkit-mask-size: 65% 65%;
+    mask-size: 65% 65%;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+
+  /* Note — warning tone + file icon */
+  .note-marker--inline::before {
+    background-color: color-mix(in oklch, var(--warning) 22%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--warning) 50%, transparent);
+  }
+  .note-marker--inline::after {
+    background-color: var(--warning);
+    -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z'/><path d='M15 3v6h6'/></svg>");
+    mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z'/><path d='M15 3v6h6'/></svg>");
+  }
+
+  /* Wiki — primary tone + link icon */
+  .wiki-marker--inline::before {
+    background-color: color-mix(in oklch, var(--primary) 22%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--primary) 50%, transparent);
+  }
+  .wiki-marker--inline::after {
+    background-color: var(--primary);
+    -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71'/><path d='M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71'/></svg>");
+    mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71'/><path d='M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71'/></svg>");
+  }
+
+  /*
+   * Auto-mention spans — plain text detected as entity names.
+   *
+   * Visual: a solid colored underline in the entity's category color.
+   * --mention-color is set inline per span (entity type color).
+   *
+   * ALIGNMENT RULE: text-decoration does NOT affect inline layout,
+   * so overlay ↔ textarea alignment is always preserved.
+   */
+  .auto-mention {
+    cursor: pointer;
+    pointer-events: auto;
+    text-decoration: underline;
+    text-decoration-style: solid;
+    text-decoration-color: var(--mention-color, var(--primary));
+    text-underline-offset: 3px;
+    text-decoration-thickness: 2px;
+    transition: text-decoration-thickness 0.1s, text-decoration-color 0.1s;
+  }
+  .auto-mention:hover {
+    text-decoration-thickness: 2.5px;
+    text-decoration-color: color-mix(in oklch, var(--mention-color, var(--primary)) 90%, white);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg,
+    color-mix(in oklch, var(--muted) 80%, transparent) 0%,
+    color-mix(in oklch, var(--muted) 100%, transparent) 50%,
+    color-mix(in oklch, var(--muted) 80%, transparent) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+/* ── Family tree node cards ──────────────────────────────────────── */
+.tree-node-self {
+  border-color: var(--c-character);
+  background-color: color-mix(in oklch, var(--c-character) 10%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in oklch, var(--c-character) 25%, transparent);
+}
+.tree-node-self:hover {
+  background-color: color-mix(in oklch, var(--c-character) 14%, transparent);
+}
+
+/* ── Family tree canvas (React Flow) ─────────────────────────────── */
+.family-tree-shell {
+  --ft-glow: color-mix(in oklch, var(--c-character) 35%, transparent);
+}
+
+.family-tree-toolbar {
+  background: color-mix(in oklch, var(--card) 88%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.family-tree-canvas {
+  background: var(--canvas-bg);
+}
+
+.family-tree-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 85% 70% at 50% 45%, transparent 40%, color-mix(in oklch, var(--canvas-bg) 30%, black) 100%),
+    radial-gradient(circle at 20% 0%, color-mix(in oklch, var(--c-character) 8%, transparent), transparent 45%),
+    radial-gradient(circle at 80% 100%, color-mix(in oklch, var(--primary) 6%, transparent), transparent 40%);
+  opacity: 0.9;
+}
+
+.family-tree-flow {
+  position: relative;
+  z-index: 2;
+}
+
+.family-tree-flow .react-flow__pane {
+  cursor: grab;
+}
+.family-tree-flow .react-flow__pane:active {
+  cursor: grabbing;
+}
+
+/* Node enter */
+@keyframes ft-node-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.family-tree-node-shell {
+  animation: ft-node-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.family-tree-node-card {
+  background: color-mix(in oklch, var(--card) 92%, transparent);
+  backdrop-filter: blur(8px);
+  box-shadow:
+    0 1px 2px color-mix(in oklch, black 8%, transparent),
+    0 8px 24px color-mix(in oklch, black 6%, transparent);
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+}
+
+/* İnce parlak çerçeve — seçili değilken */
+.family-tree-node-card--idle {
+  border-color: color-mix(in oklch, var(--foreground) 16%, var(--border));
+  box-shadow:
+    0 0 0 1px color-mix(in oklch, white 14%, transparent),
+    inset 0 1px 0 color-mix(in oklch, white 10%, transparent),
+    0 1px 2px color-mix(in oklch, black 8%, transparent),
+    0 8px 24px color-mix(in oklch, black 6%, transparent);
+}
+
+.family-tree-node-card--idle.family-tree-node-card--linked {
+  border-color: color-mix(in oklch, var(--c-character) 40%, var(--border));
+  box-shadow:
+    0 0 0 1px color-mix(in oklch, var(--c-character) 22%, transparent),
+    inset 0 1px 0 color-mix(in oklch, white 8%, transparent),
+    0 1px 2px color-mix(in oklch, black 8%, transparent),
+    0 8px 24px color-mix(in oklch, black 6%, transparent);
+}
+
+.family-tree-node-card--idle:hover {
+  border-color: color-mix(in oklch, var(--foreground) 22%, var(--border));
+  box-shadow:
+    0 0 0 1px color-mix(in oklch, white 18%, transparent),
+    inset 0 1px 0 color-mix(in oklch, white 12%, transparent),
+    0 2px 4px color-mix(in oklch, black 10%, transparent),
+    0 12px 28px color-mix(in oklch, var(--ft-glow) 20%, transparent);
+}
+
+.family-tree-node-wrapper:hover .family-tree-node-card--idle {
+  transform: translateY(-2px);
+}
+
+.family-tree-node-card--selected {
+  box-shadow:
+    0 0 0 3px color-mix(in oklch, var(--primary) 22%, transparent),
+    0 12px 32px color-mix(in oklch, var(--primary) 18%, transparent);
+  animation: ft-selected-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes ft-selected-pulse {
+  0%, 100% {
+    box-shadow:
+      0 0 0 3px color-mix(in oklch, var(--primary) 20%, transparent),
+      0 12px 28px color-mix(in oklch, var(--primary) 14%, transparent);
+  }
+  50% {
+    box-shadow:
+      0 0 0 5px color-mix(in oklch, var(--primary) 12%, transparent),
+      0 14px 34px color-mix(in oklch, var(--primary) 22%, transparent);
+  }
+}
+
+.family-tree-node-avatar {
+  width: 2.1rem;
+  height: 2.1rem;
+  background: color-mix(in oklch, var(--muted) 70%, var(--card));
+  border: 1px solid color-mix(in oklch, var(--border) 80%, transparent);
+  transition: transform 0.22s ease;
+}
+
+.family-tree-node-avatar--linked {
+  background: color-mix(in oklch, var(--c-character) 14%, var(--card));
+  border-color: color-mix(in oklch, var(--c-character) 35%, transparent);
+}
+
+.family-tree-node-wrapper:hover .family-tree-node-avatar {
+  transform: scale(1.06);
+}
+
+/* ── Kenar bağ noktaları (yuvarlak toplar) — çizgiler DEĞİL ───────── */
+.family-tree-handle {
+  width: 0.75rem !important;
+  height: 0.75rem !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  background: var(--primary) !important;
+  border: 2px solid var(--background) !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: scale(0);
+  transition:
+    opacity 0.15s ease,
+    visibility 0.15s ease,
+    transform 0.15s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.15s ease;
+  box-shadow: none;
+  z-index: 10;
+}
+
+/* Bağ başlatmak için: görünmez ama tıklanabilir hit alanı (kart hover) */
+.family-tree-node-shell:hover .family-tree-handle:not(.family-tree-handle--visible) {
+  pointer-events: auto !important;
+}
+
+.family-tree-flow--connecting .family-tree-node-shell:hover .family-tree-handle:not(.family-tree-handle--visible) {
+  pointer-events: none !important;
+}
+
+.family-tree-handle::before {
+  content: "";
+  position: absolute;
+  inset: -16px;
+  border-radius: 999px;
+}
+
+/* Sadece bağ çizilirken kaynak + hedef kişide görünür */
+.family-tree-handle--visible {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: scale(1) !important;
+  box-shadow:
+    0 0 0 3px color-mix(in oklch, var(--primary) 30%, transparent),
+    0 0 10px color-mix(in oklch, var(--primary) 40%, transparent);
+}
+
+/* Sürüklerken uzayan bağ çizgisi — her zaman görünür */
+.family-tree-flow .react-flow__connectionline,
+.family-tree-flow .react-flow__connectionline path {
+  stroke: var(--primary) !important;
+  stroke-width: 2.5px !important;
+  opacity: 1 !important;
+  fill: none !important;
+}
+
+/* Mevcut bağ çizgileri — her zaman görünür */
+.family-tree-edge-line {
+  opacity: 1 !important;
+  transition: stroke-width 0.2s ease;
+}
+
+.family-tree-flow .react-flow__edge:hover .family-tree-edge-line {
+  stroke-width: 2.35;
+}
+
+.family-tree-edge-line--eş,
+.family-tree-edge-line--partner {
+  filter: drop-shadow(0 0 5px color-mix(in oklch, oklch(0.6 0.22 350) 28%, transparent));
+}
+
+.family-tree-edge-line--çocuk,
+.family-tree-edge-line--ebeveyn {
+  filter: drop-shadow(0 0 4px color-mix(in oklch, var(--c-character) 24%, transparent));
+}
+
+.family-tree-edge-line--kardeş {
+  filter: drop-shadow(0 0 3px color-mix(in oklch, oklch(0.6 0.17 262) 22%, transparent));
+}
+
+.family-tree-edge-label {
+  position: absolute;
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1;
+  padding: 1px 3px;
+  border-radius: 3px;
+  background: color-mix(in oklch, var(--card) 92%, transparent);
+  border: 1px solid color-mix(in oklch, var(--border) 45%, transparent);
+  color: color-mix(in oklch, var(--muted-foreground) 92%, var(--foreground));
+  backdrop-filter: blur(3px);
+  box-shadow: none;
+  pointer-events: all;
+  white-space: nowrap;
+}
+
+.family-tree-edge-label--eş,
+.family-tree-edge-label--partner {
+  border-color: color-mix(in oklch, oklch(0.6 0.22 350) 22%, transparent);
+  color: color-mix(in oklch, oklch(0.5 0.14 350) 80%, var(--muted-foreground));
+}
+
+.family-tree-edge-label--çocuk,
+.family-tree-edge-label--ebeveyn {
+  border-color: color-mix(in oklch, oklch(0.62 0.19 262) 20%, transparent);
+  color: color-mix(in oklch, oklch(0.5 0.12 262) 80%, var(--muted-foreground));
+}
+
+.family-tree-edge-label--kardeş {
+  border-color: color-mix(in oklch, oklch(0.6 0.17 262) 18%, transparent);
+  color: color-mix(in oklch, oklch(0.5 0.1 262) 80%, var(--muted-foreground));
+}
+
+/* Controls + menu */
+.family-tree-controls {
+  border: 1px solid color-mix(in oklch, var(--border) 75%, transparent) !important;
+  background: color-mix(in oklch, var(--card) 90%, transparent) !important;
+  backdrop-filter: blur(8px);
+  border-radius: 10px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 20px color-mix(in oklch, black 10%, transparent) !important;
+}
+
+.family-tree-controls button {
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+@keyframes ft-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.family-tree-menu {
+  animation: ft-menu-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ft-empty-float {
+  0%, 100% { transform: translateY(0); opacity: 0.35; }
+  50% { transform: translateY(-8px); opacity: 0.5; }
+}
+
+.family-tree-empty-icon {
+  animation: ft-empty-float 4s ease-in-out infinite;
+}
+
+.family-tree-empty-copy {
+  animation: ft-node-in 0.6s ease both;
+  animation-delay: 0.15s;
+}
+
+.family-tree-saving-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--primary);
+  box-shadow: 0 0 8px color-mix(in oklch, var(--primary) 50%, transparent);
+  animation: ft-save-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes ft-save-pulse {
+  0%, 100% { opacity: 0.45; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .family-tree-node-shell,
+  .family-tree-menu,
+  .family-tree-empty-icon,
+  .family-tree-empty-copy,
+  .family-tree-node-card--selected {
+    animation: none !important;
+  }
+  .family-tree-node-card,
+  .family-tree-handle,
+  .family-tree-edge-line {
+    transition: none !important;
+  }
 }

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="42%" cy="38%" r="72%">
+      <stop offset="0%"   stop-color="#7C0070"/>
+      <stop offset="50%"  stop-color="#580050"/>
+      <stop offset="100%" stop-color="#2C0028"/>
+    </radialGradient>
+    <linearGradient id="rg" x1="10%" y1="5%" x2="90%" y2="95%">
+      <stop offset="0%"   stop-color="#EBBF9E"/>
+      <stop offset="40%"  stop-color="#C98B6A"/>
+      <stop offset="100%" stop-color="#A06048"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+
+  <g fill="none" stroke="url(#rg)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+
+    <!--
+      DOCUMENT OUTLINE
+      Rounded rect 130,95 → 355,415
+      Top-left corner has a page-fold (dog-ear): instead of round corner,
+      a diagonal cut from (130,145) to (180,95)
+      All other corners radius ~22
+    -->
+    <path d="
+      M 180 95
+      L 333 95
+      Q 355 95 355 117
+      L 355 393
+      Q 355 415 333 415
+      L 152 415
+      Q 130 415 130 393
+      L 130 145
+      Z
+    "/>
+    <!-- Fold crease lines (top-left dog-ear) -->
+    <path d="M 130 145 L 158 117 L 180 95"/>
+    <path d="M 130 145 L 158 145 L 158 117"/>
+
+    <!--
+      N MONOGRAM
+      Left vertical:  x=178, y=178 → y=362
+      Right vertical: x=294, y=178 → y=362
+      Diagonal:       (178,178) → (294,362)
+      The diagonal doubles as the quill shaft
+    -->
+    <line x1="178" y1="178" x2="178" y2="362"/>
+    <line x1="294" y1="178" x2="294" y2="362"/>
+    <!-- diagonal / quill shaft extends BEYOND the N upward-right into the leaf -->
+    <line x1="178" y1="178" x2="330" y2="105"/>
+
+    <!--
+      FEATHER / LEAF
+      The quill shaft comes from lower-left (294,362 area → through 178,178 → 330,105)
+      Leaf tip is at roughly (370, 72)
+      Left vane curves from shaft out to the left
+      Right vane curves from shaft out to the right
+      Veins inside leaf (midrib = shaft line already drawn)
+    -->
+    <!-- Leaf outline: from tip (370,72) curving around to base (~310,125) -->
+    <path d="M 370 72 Q 320 68 294 105 Q 282 122 310 125 Q 342 128 370 72 Z"/>
+    <!-- Inner vein detail -->
+    <path d="M 370 72 Q 345 90 320 115"/>
+    <path d="M 350 78 Q 330 95 315 118"/>
+
+  </g>
+</svg>

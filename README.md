@@ -1,36 +1,100 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Atlas — Yazarın Evren Atlası
 
-## Getting Started
+Kitabının evrenini düzenli tutmak için tasarlanmış, hızlı ve sade bir not & yazım uygulaması.
+Obsidian'ın gücünü, modern bir arayüzde sunar — ama yapı önceden hazır: karakterler, mekanlar, olaylar,
+sistemler ve bölümler için tek başına bir şablon yok, her tür kendi alanlarını bilir.
 
-First, run the development server:
+## Neler var
+
+- **Pano**: kelime sayacı, hedef ilerlemesi, yazma serisi (streak), son düzenlenenler.
+- **Karakterler / Mekanlar / Olaylar / Sistemler / Bölümler / Notlar**: her birinin kendine özel alanları.
+- **Bölüm yazım modu**: distraction-free, kelime sayacı, kelime hedefi.
+- **Bağlantılar**: `[[karakter adı]]` yazınca otomatik bağlantı, "burayı işaret edenler" panelinde görünür.
+- **Zaman çizelgesi**: olaylar kronolojik düzende.
+- **Global arama** & **komut paleti**: `Ctrl + K` ile her yere git, her şeyi bul.
+- **Etiketler**, sabitleme (pin), arşivleme.
+- **Yedek al / yükle**: tek dosya JSON ile cihazlar arası taşıma.
+- **PWA**: telefondan da PC'den de "uygulama gibi" kurulabilir.
+- **Yerel öncelikli**: bütün veri tarayıcının içindeki güvenli IndexedDB'de — internet gerekmez.
+- **Karanlık / Aydınlık tema**.
+
+## Çalıştırmak
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:3000
+npm run build        # üretim için derle
+npm start            # üretim sunucusu
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Klavye kısayolları
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Kısayol | İş |
+|---------|-----|
+| `Ctrl + K` | Komut paleti / arama |
+| `Ctrl + N` | Yeni öğe ekle |
+| `Ctrl + B` | Kalın (yazarken) |
+| `Ctrl + I` | İtalik (yazarken) |
+| `Ctrl + P` | Yaz / Önizle arası geçiş |
+| `[[` | Bağlantı oluştur |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Mimari
 
-## Learn More
+- **Next.js 16 (App Router) + React 19 + TypeScript**
+- **Tailwind v4** (CSS-first `@theme`, design tokenlar `oklch` renk uzayında)
+- **Dexie 4** + `dexie-react-hooks` (IndexedDB üzerinde reactive query)
+- **Radix UI** primitive'ler üzerine sıfırdan yazılmış shadcn-tarzı `components/ui/*`
+- **next-themes** (karanlık/aydınlık)
+- **sonner** (toast)
+- **cmdk** (komut paleti)
+- **lucide-react** (ikonlar)
+- **Inter** (gövde) + **Fraunces** (başlık/yazım) + **JetBrains Mono** (kod)
 
-To learn more about Next.js, take a look at the following resources:
+### Klasör yapısı
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+src/
+  app/
+    layout.tsx           # root layout, fontlar, metadata, PWA
+    page.tsx             # Pano (Dashboard)
+    [type]/page.tsx      # Liste sayfası (her tür için)
+    [type]/[id]/page.tsx # Detay/düzenleme sayfası
+    library/page.tsx     # Tüm evren
+    timeline/page.tsx    # Zaman çizelgesi
+    settings/page.tsx    # Ayarlar & yedek
+  components/
+    ui/                  # shadcn-tarzı yapı taşları
+    app-shell.tsx        # sidebar + main + komut paleti orkestrası
+    app-sidebar.tsx      # sol menü
+    mobile-nav.tsx       # mobil menü
+    command-palette.tsx  # Ctrl+K
+    create-entity-dialog.tsx
+    entity-list.tsx      # liste sayfası komponenti
+    entity-detail.tsx    # detay/düzenleme komponenti
+    markdown-editor.tsx  # markdown editör
+    related-panel.tsx    # bağlantılar paneli
+  lib/
+    types.ts             # tip tanımları
+    db.ts                # Dexie veritabanı, CRUD, yedek
+    entity-config.tsx    # her tür için alan/şablon tanımı
+    markdown.tsx         # bağımsız markdown render
+    utils.ts
+public/
+  manifest.webmanifest   # PWA
+  icon.svg
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Yeni bir tür eklemek
 
-## Deploy on Vercel
+`src/lib/types.ts` içinde `EntityType` union'ına ekle, `src/lib/entity-config.tsx`
+içine yapılandırmasını koy. Liste ve detay sayfaları otomatik çalışır.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Veri taşıma
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Yedek**: `Ayarlar → Yedeği indir` → bir `.json` dosyası iner, istediğin yere koy.
+- **Yükle**: `Ayarlar → Yedek yükle` → birleştir veya sıfırdan yükle.
+- **Cihaz değiştirme**: yedeği telefondan masaüstüne (veya tersine) taşı.
+
+## Lisans
+
+Şahsi kullanım. Bir ihtiyacın olursa söyle.
